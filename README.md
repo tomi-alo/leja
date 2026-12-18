@@ -27,6 +27,25 @@ Anyone can browse public trades without logging in. Adding, updating, or deletin
 
 ---
 
+## 🚧 Not there yet
+
+* No user accounts: one shared login, and every trade is publicly readable.
+* Only closed trades can be logged (`exitPrice` is required).
+* The trade list has no server-side pagination.
+
+---
+
+## 🗂️ Where Things Are
+
+| Path | What is in it |
+| --- | --- |
+| `src/main/java/com/alooa/leja/` | The Spring Boot API |
+| `src/test/` | Backend tests |
+| `frontend/` | The React web app |
+| `.github/workflows/ci.yml` | CI pipeline |
+
+---
+
 ## 🛠️ Tech Stack
 
 | Layer | Technology |
