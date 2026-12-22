@@ -22,16 +22,10 @@
 * **Calendar (`/calendar`):** A month-at-a-glance view showing daily PnL totals and the number of closed trades for each day.
 * **Trade Detail (`/journal/:id`):** Focuses on an individual trade with full edit and delete capabilities.
 
+Leja tracks closed trades, so every trade has an exit price.
+
 ### Public vs. Authenticated Access
 Anyone can browse public trades without logging in. Adding, updating, or deleting trades requires HTTP Basic Authentication. Without valid credentials on the live demo, nothing you enter will be saved, and any `POST`, `PATCH`, or `DELETE` request will return a `401 Unauthorized` response.
-
----
-
-## 🚧 Not there yet
-
-* No user accounts: one shared login, and every trade is publicly readable.
-* Only closed trades can be logged (`exitPrice` is required).
-* The trade list has no server-side pagination.
 
 ---
 
