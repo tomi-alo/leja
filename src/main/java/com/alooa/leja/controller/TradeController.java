@@ -12,7 +12,7 @@ import org.springframework.web.bind.annotation.*;
 import java.util.List;
 
 @RestController
-@RequestMapping("/api/v1/trades") // sets api controller url
+@RequestMapping("/api/v1/trades")
 public class TradeController {
     private final TradeService tradeService;
 
@@ -22,7 +22,6 @@ public class TradeController {
 
     @PostMapping
     public ResponseEntity<TradeResponse> createTrade(@Valid @RequestBody CreateTradeRequest request) {
-        //returning a response entity of type trade response
         TradeResponse response = tradeService.createTrade(request);
         return new ResponseEntity<>(response, HttpStatus.CREATED);
     }
