@@ -43,7 +43,7 @@ public class GlobalExceptionHandler {
 
         ErrorResponse error = new ErrorResponse(
                 HttpStatus.BAD_REQUEST.value(),
-                errors, // Sends the full list of errors at once
+                errors,
                 Instant.now()
         );
         return new ResponseEntity<>(error, HttpStatus.BAD_REQUEST);
@@ -55,7 +55,6 @@ public class GlobalExceptionHandler {
         String detailMessage = "Malformed JSON payload or syntax error";
 
         if (ex.getCause() instanceof InvalidFormatException ife) {
-            // getPathReference() automatically formats the field path (e.g., "positionSize")
             String fieldName = ife.getPathReference() != null && !ife.getPathReference().isBlank()
                     ? ife.getPathReference()
                     : "unknown field";

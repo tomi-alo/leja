@@ -13,11 +13,11 @@ import java.util.ArrayList;
 import java.util.List;
 
 @Entity
-@Table(name = "trades") // making this trade model map to "trades" table to be made in leja db
+@Table(name = "trades")
 public class Trade {
 
     @Id
-    @GeneratedValue(strategy = GenerationType.IDENTITY) // id automatically starts at 1 and auto increments per trade
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
     @NotBlank(message = "Symbol is required")
@@ -163,7 +163,7 @@ public class Trade {
             return BigDecimal.ZERO; // Prevent division by zero
         }
 
-        return reward.divide(risk, 2, RoundingMode.HALF_UP); // e.g., 2.50 for a 1:2.5 R:R
+        return reward.divide(risk, 2, RoundingMode.HALF_UP);
     }
 
     public void setContractSize(BigDecimal contractSize) {
